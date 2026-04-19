@@ -1,0 +1,48 @@
+{
+  "gateway_version": "2.5-PANDORHA",
+  "routing": {
+    "strategy": "Semantic Embedding Gatekeeper",
+    "models": {
+      "heavy": "Qwen-3.5-397B-Instruct",
+      "light": "Gemma-4-IT-Local",
+      "embeddings": "bge-small-en-v1.5"
+    },
+    "priority_queue": ["Mesa", "Sistema", "Background"],
+    "attitude_tags": true
+  },
+  "memory": {
+    "short_term": "Injected State Only (Gemma 4)",
+    "long_term": {
+      "summarization": "Active via Gemma 4",
+      "vector_retrieval": "ChromaDB (RAG)"
+    },
+    "context_limit_trigger": 0.85,
+    "rolling_logs": "500MB"
+  },
+  "mechanics": {
+    "time_sync": "Narrative Locked (Tool-Driven)",
+    "atomic_execution": "Logical Batching (SQL Transactions)",
+    "dice_engine": "Python Skill Pandorha Dice",
+    "self_healing": {
+      "retries": 3,
+      "mode": "Silent"
+    }
+  },
+  "inference_params": {
+    "default_temperature": 0.7,
+    "tool_call_temperature": 0.0,
+    "backoff": "Exponential with Jitter",
+    "persona_override": "Gothic Horror Author"
+  },
+  "interface": {
+    "mode": "Streaming Narratives",
+    "ui_elements": "Dynamic Inline Keyboards",
+    "admin_override": "Enabled (Slash Commands)",
+    "webhook_buffer": "Batch Processing per Turn"
+  },
+  "security": {
+    "secrets": "Environment Variables (.env)",
+    "health_check": "Restart on Threshold Failure",
+    "state_safety": "Event-Driven Snapshots"
+  }
+}

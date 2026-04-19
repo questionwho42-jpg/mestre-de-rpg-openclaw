@@ -1,0 +1,205 @@
+{
+  "identificacao": {
+    "nomeDoPersonagem": "",
+    "jogador": "",
+    "ancestralidade": "",
+    "capacidadePrimordial": "",
+    "tracosEscolhidos": ["", "", ""],
+    "classe": "",
+    "talentosIniciais": ["", ""],
+    "antecedenteOrigem": "",
+    "talentoDeOrigem": "",
+    "conceito": ""
+  },
+  "atributosPrimarios": {
+    "eixos": {
+      "fisico": null,
+      "mental": null,
+      "social": null,
+      "total": 6
+    },
+    "aplicacoes": {
+      "conflito": null,
+      "interacao": null,
+      "resistencia": null,
+      "total": 6
+    }
+  },
+  "manobrasETaticas": {
+    "matrizFisica": ["", "", ""],
+    "matrizMental": ["", ""],
+    "matrizSocial": [""],
+    "taticasSinergia": {
+      "fisico": ["", "", ""],
+      "mental": ["", ""],
+      "social": [""]
+    }
+  },
+  "habilidadesPassivasReacoes": {
+    "habilidadePassivaDeClasse": "",
+    "talentosAcoesRapidas": ["", ""],
+    "reacoesConhecidas": ["", ""],
+    "acoesLivresNotaveis": ["", ""]
+  },
+  "recursosEPontosDeUso": {
+    "hp": {
+      "atual": null,
+      "maximo": null,
+      "anotacoes": ""
+    },
+    "pv": {
+      "atual": null,
+      "maximo": null,
+      "anotacoes": ""
+    },
+    "ee": {
+      "atual": null,
+      "maximo": null,
+      "anotacoes": ""
+    },
+    "coesaoDeGrupo": {
+      "atual": null,
+      "maximo": null,
+      "anotacoes": ""
+    },
+    "carga": {
+      "atual": null,
+      "maximo": null,
+      "anotacoes": ""
+    },
+    "ouro": {
+      "atual": null,
+      "maximo": null,
+      "anotacoes": ""
+    }
+  },
+  "atributosDerivados": {
+    "hp": "",
+    "pv": "",
+    "ee": "",
+    "ca": "",
+    "iniciativa": "",
+    "velocidadeBase": "9m / 6 quadrados",
+    "velocidadeAjustada": ""
+  },
+  "equipamentoInventario": {
+    "armas": [
+      {
+        "nome": "",
+        "tipo": "",
+        "dano": "",
+        "alcance": "",
+        "modificador": "",
+        "observacoes": ""
+      }
+    ],
+    "armadura": {
+      "tipo": "",
+      "bonus": null,
+      "efeitoVelocidade": "",
+      "escudo": "",
+      "bonusEscudo": null
+    },
+    "itensConsumiveis": ["", "", ""]
+  },
+  "economiaDeTurno": {
+    "acoesPadrao": "Ataques, magias, manobras e habilidades principais.",
+    "acoesRapidas": "Itens rápidos, ativações menores, sacos de ação.",
+    "reacoes": "Defesas, bloqueios, respostas instantâneas.",
+    "acoesLivres": "Mensagens curtas, soltar item, troca leve de posição.",
+    "movimento": "Até sua velocidade máxima (ajustada).",
+    "notasDeTurno": {
+      "acao1": "",
+      "acao2": "",
+      "acao3": "",
+      "reacao": "",
+      "acaoLivre": ""
+    }
+  },
+  "sinergiaECoesao": {
+    "nivelDeCoesao": null,
+    "tierDeCoesao": null,
+    "reservaMaxima": null,
+    "recuperacao": {
+      "descansoCurto": "+1",
+      "descansoLongo": "recupera tudo"
+    },
+    "cicloDeSinergia": {
+      "abertura": {
+        "tacticaAplicada": "",
+        "custo": "1 ponto de Coesao",
+        "efeitoImediato": ""
+      },
+      "reforco": {
+        "tacticaAplicada": "",
+        "aliadoResponsavel": ""
+      },
+      "detonacao": {
+        "ataqueMagiaManobra": "",
+        "tacticaDeDetonacao": "",
+        "alvo": ""
+      }
+    },
+    "resistenciaEDc": {
+      "dcDoDetonador": "",
+      "testeDoAlvo": "",
+      "condicoesAplicaveis": ["", "", ""]
+    },
+    "taticasAnotadas": {
+      "fisico": ["", "", ""],
+      "mental": ["", ""],
+      "social": [""]
+    }
+  },
+  "tecnicasDeAssinatura": [
+    {
+      "nome": "",
+      "abertura": "",
+      "reforco": "",
+      "detonacao": "",
+      "beneficio": "",
+      "observacoes": ""
+    }
+  ],
+  "condicoesResistenciasFraquezas": {
+    "condicoesAtuais": {
+      "atordoado": false,
+      "caido": false,
+      "exposto": false,
+      "surdo": false,
+      "imobilizado": false,
+      "aterrorizado": false,
+      "outro": ""
+    },
+    "resistenciasImunidades": {
+      "tiposDeDanoResistidos": [],
+      "tiposDeDanoImunes": [],
+      "vulnerabilidades": []
+    },
+    "penalidadesCustos": {
+      "penalidadeArmadura": "",
+      "penalidadeMovimento": "",
+      "custoPorUso": ""
+    }
+  },
+  "notasDeJogoEDesenvolvimento": {
+    "historia": "",
+    "objetivosPessoais": "",
+    "motivacoes": "",
+    "conexoesComOGrupo": "",
+    "aprimoramentosFuturos": ["", "", ""]
+  },
+  "revisaoFinal": {
+    "nomeCompletoPreenchido": false,
+    "ancestralidadeETraçosAnotados": false,
+    "eixosEAplicacoesCorretos": false,
+    "manobrasETaticasListadas": false,
+    "habilidadesReacoesAcoesRapidasAnotadas": false,
+    "estatisticasDerivadasCalculadas": false,
+    "equipamentoECargaRegistrados": false,
+    "recursosDefinidos": false,
+    "sinergiaETecnicasDocumentadas": false,
+    "condicoesEResistenciasRevisadas": false,
+    "notasDeHistoriaPreenchidas": false
+  }
+}

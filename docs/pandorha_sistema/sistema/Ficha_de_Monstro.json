@@ -1,0 +1,107 @@
+{
+  "identificacao": {
+    "nomeDoMonstro": "",
+    "nivelOuTier": "",
+    "familiaTipo": "",
+    "tamanhoEspaco": "",
+    "ambienteComum": "",
+    "alinhamentoComportamento": "",
+    "descricaoCurta": ""
+  },
+  "valoresDeBase": {
+    "eixos": {
+      "fisico": null,
+      "mental": null,
+      "social": null,
+      "foco": "",
+      "fraco": ""
+    },
+    "aplicacoes": {
+      "conflito": null,
+      "interacao": null,
+      "resistencia": null
+    },
+    "derivados": {
+      "hp": "",
+      "ca": "",
+      "velocidade": "",
+      "iniciativa": "",
+      "rd": "",
+      "periciaSentidosEspeciais": "",
+      "imunidades": [],
+      "resistencias": [],
+      "vulnerabilidades": [],
+      "espacoAlcance": ""
+    }
+  },
+  "recursosDeCombate": {
+    "acoesPorTurno": "3 Ações [A]",
+    "acoesRapidas": "",
+    "reacoes": "",
+    "acoesLivres": "",
+    "recargaUsoLimitado": ""
+  },
+  "fluxoTatico": {
+    "acao1": "",
+    "acao2": "",
+    "acao3": "",
+    "reacaoPreferencial": ""
+  },
+  "ataquesEHabilidades": [
+    {
+      "nome": "",
+      "tipo": "",
+      "alcance": "",
+      "danoOuEfeito": "",
+      "observacoes": ""
+    }
+  ],
+  "habilidadesEspeciais": [
+    {
+      "nome": "",
+      "descricao": "",
+      "testeDeResistenciaJogador": "Eixo + Resistência vs DC 10 + Nível + Eixo + Aplicação",
+      "resultadoDeFalha": "",
+      "resultadoDeSucesso": ""
+    }
+  ],
+  "defesasECondicoes": {
+    "resistencias": [],
+    "imunidades": [],
+    "reducoesDeDano": "",
+    "ignoraRdCom": "",
+    "vulnerabilidades": [],
+    "efeitoAdicional": "",
+    "condicoesQuePodeCausar": {
+      "atordoado": false,
+      "exposto": false,
+      "imobilizado": false,
+      "aterrorizado": false,
+      "surdo": false,
+      "vulneravel": false,
+      "outro": ""
+    }
+  },
+  "taticaDeCombate": {
+    "objetivoPrimario": "",
+    "ameacasPrioritarias": "",
+    "posicionamentoIdeal": "",
+    "combinacoesDeAcoes": {
+      "primeiroTurno": "",
+      "segundoTurno": "",
+      "terceiroTurno": ""
+    },
+    "quandoFugirRecuer": ""
+  },
+  "notasDeMestre": {
+    "gatilhoDeApareciao": "",
+    "sinalDePerigo": "",
+    "vulnerabilidadeNarrativa": "",
+    "interacaoComOAmbiente": "",
+    "usaSinergiaContraOGrupo": ""
+  },
+  "referenciasDeCriacao": {
+    "guiaDeCriacao": "13_Guia_de_Criacao_de_Monstros.md",
+    "notaDeDesign": "Monstros devem durar 3-5 rodadas e declarar testes de resistência claros para habilidades especiais."
+  }
+}
