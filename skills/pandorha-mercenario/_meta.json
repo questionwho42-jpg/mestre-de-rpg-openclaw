@@ -1,0 +1,25 @@
+{
+  "name": "pandorha-mercenario",
+  "version": "1.0.0",
+  "description": "Sistema de Companhia Mercenária para downtime no Pandorha RPG",
+  "author": "Pandorha Team",
+  "license": "MIT",
+  "type": "system",
+  "domain": "mercenario",
+  "triggers": [
+    "criar companhia",
+    "companhia mercenária",
+    "recrutar soldados",
+    "aceitar contrato",
+    "batalha em massa",
+    "mercenários"
+  ],
+  "tools": [
+    "criar_companhia",
+    "recrutar_npc",
+    "aceitar_contrato",
+    "resolver_batalha"
+  ],
+  "databases": ["sqlite", "graphdb"],
+  "priority": "medium"
+}

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pandorha Map Creator</title>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <header>
+        <h1>🗺️ Pandorha Map Creator</h1>
+        <p class="subtitle">Crie mapas hexagonais com IA para Pandorha RPG</p>
+        <nav>
+            <button onclick="createNewMap()">📄 Novo Mapa</button>
+            <button onclick="loadMaps()">📂 Carregar</button>
+            <button onclick="exportMarkdown()">📥 Exportar MD</button>
+        </nav>
+    </header>
+    
+    <main>
+        <!-- Painel LLM -->
+        <div id="llm-panel" class="panel">
+            <h2>🤖 Criar com IA</h2>
+            <textarea id="llm-prompt" placeholder="Ex: Crie mapa de savana com templo no norte, fortaleza no nordeste, cidade submersa no sul..."></textarea>
+            <div class="button-row">
+                <button onclick="generateWithLLM()" class="primary">✨ Gerar Mapa</button>
+                <button onclick="useExample()" class="secondary">📝 Usar Exemplo</button>
+            </div>
+            <div id="llm-status" class="status"></div>
+        </div>
+        
+        <!-- Painel Editor -->
+        <div id="editor-panel" class="panel">
+            <h2>✏️ Editor de Hexágonos</h2>
+            <div id="hex-canvas"></div>
+            <div id="hex-info">
+                <p>Hex selecionado: <span id="hex-selection">Nenhum</span></p>
+                <div id="hex-edit-form">
+                    <label>Terreno:</label>
+                    <select id="hex-terreno">
+                        <option value="savana">🏜️ Savana</option>
+                        <option value="templo">🏛️ Templo</option>
+                        <option value="fortaleza">🏰 Fortaleza</option>
+                        <option value="campo">⚔️ Campo de Batalha</option>
+                        <option value="rios">🌊 Rios</option>
+                        <option value="cidade">🏛️ Cidade</option>
+                        <option value="necropole">💀 Necrópole</option>
+                        <option value="oasis">🌴 Oásis</option>
+                    </select>
+                    
+                    <label>Facção:</label>
+                    <select id="hex-facao">
+                        <option value="neutro">⚪ Neutro</option>
+                        <option value="conselho">🔵 Conselho</option>
+                        <option value="tribos">🟤 Tribos</option>
+                        <option value="irmandade">🟡 Irmandade</option>
+                    </select>
+                    
+                    <label>Perigo (%):</label>
+                    <input type="number" id="hex-perigo" min="0" max="100" value="30">
+                    
+                    <button onclick="updateSelectedHex()" class="primary">💾 Salvar</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Painel Legenda -->
+        <div id="legend-panel" class="panel">
+            <h2>📋 Legenda</h2>
+            <div id="legend-content"></div>
+        </div>
+        
+        <!-- Painel Mapas Salvos -->
+        <div id="saved-maps-panel" class="panel">
+            <h2>📚 Mapas Salvos</h2>
+            <div id="saved-maps-list"></div>
+        </div>
+    </main>
+    
+    <footer>
+        <p>Pandorha Map Creator v1.0 | 100% Local | IA Integrada</p>
+    </footer>
+    
+    <script src="/static/js/hex-grid.js"></script>
+    <script src="/static/js/llm-integration.js"></script>
+    <script src="/static/js/utils.js"></script>
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

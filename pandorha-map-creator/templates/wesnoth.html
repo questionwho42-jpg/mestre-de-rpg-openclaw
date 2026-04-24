@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pandorha Map Creator - Wesnoth Style</title>
+    <link rel="stylesheet" href="/static/css/styles-wesnoth.css">
+</head>
+<body>
+    <header>
+        <h1>🗺️ Pandorha Map Creator</h1>
+        <p class="subtitle">Estilo Battle for Wesnoth - Tiles de Pixel Art</p>
+        <nav>
+            <button onclick="generateWesnothMap()">✨ Gerar Mapa Wesnoth</button>
+            <button onclick="downloadMap()">💾 Baixar PNG</button>
+            <button onclick="toggleGrid()">📐 Grade</button>
+        </nav>
+    </header>
+    
+    <main>
+        <div id="map-container">
+            <canvas id="wesnoth-canvas"></canvas>
+        </div>
+        
+        <div id="terrain-panel" class="panel">
+            <h2>🎨 Terrenos</h2>
+            <div id="terrain-selector">
+                <div class="terrain-btn" data-terrain="savana" style="background: #C4D67A">
+                    <span>🌾 Savana</span>
+                </div>
+                <div class="terrain-btn" data-terrain="templo" style="background: #D4AF37">
+                    <span>🏛️ Templo</span>
+                </div>
+                <div class="terrain-btn" data-terrain="fortaleza" style="background: #8B7355">
+                    <span>🏰 Fortaleza</span>
+                </div>
+                <div class="terrain-btn" data-terrain="campo" style="background: #A8C686">
+                    <span>⚔️ Campo</span>
+                </div>
+                <div class="terrain-btn" data-terrain="rios" style="background: #5B9BD5">
+                    <span>🌊 Rios</span>
+                </div>
+                <div class="terrain-btn" data-terrain="cidade" style="background: #A0A0A0">
+                    <span>🏘️ Cidade</span>
+                </div>
+                <div class="terrain-btn" data-terrain="necropole" style="background: #4A4A4A">
+                    <span>💀 Necrópole</span>
+                </div>
+                <div class="terrain-btn" data-terrain="oasis" style="background: #7CB342">
+                    <span>🌴 Oásis</span>
+                </div>
+                <div class="terrain-btn" data-terrain="montanha" style="background: #D3D3D3">
+                    <span>⛰️ Montanha</span>
+                </div>
+                <div class="terrain-btn" data-terrain="floresta" style="background: #228B22">
+                    <span>🌲 Floresta</span>
+                </div>
+            </div>
+            <p class="hint">Clique em um terrain para selecionar, depois clique no mapa para pintar</p>
+        </div>
+        
+        <div id="legend-panel" class="panel">
+            <h2>📋 Legenda do Cenário</h2>
+            <div id="legend-content"></div>
+        </div>
+    </main>
+    
+    <footer>
+        <p>Pandorha Map Creator v2.0 - Wesnoth Style | Tiles: 64x64px | Mapa: 10x5</p>
+    </footer>
+    
+    <script src="/static/js/wesnoth-renderer.js"></script>
+    <script src="/static/js/wesnoth-main.js"></script>
+</body>
+</html>

@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Battle Map - OpenClaw</title>
+    <style>
+        :root {
+            --bg-color: #1e1e24;
+            --panel-bg: #2b2b36;
+            --border-color: #3f3f4e;
+            --text-color: #e0e0e0;
+            --grid-line: #a09575;
+            --grid-bg: #f4e8c1;
+            --hero-color: #3498db;
+            --enemy-color: #e74c3c;
+            --accent-color: #f1c40f;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            overflow: auto;
+        }
+
+        /* Layout Principal */
+        .container {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            min-height: 100vh;
+            overflow: auto;
+        }
+        
+        /* Grid Central - Ocupa largura total */
+        .main-content {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            background-color: #e0e4cc; /* Fundo simulando mesa */
+            position: relative;
+            overflow: visible;
+        }
+        
+        /* Container inferior para sidebar e console lado a lado */
+        .bottom-panel {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .sidebar {
+            flex: 1;
+            min-width: 300px;
+            max-width: 400px;
+            background-color: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            padding: 10px;
+        }
+        
+        .console-panel {
+            flex: 1;
+            min-width: 300px;
+            max-width: 400px;
+            background-color: #1e1e1e;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            padding: 10px;
+        }
+        
+        /* Grid Central */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(15, 60px);
+            grid-template-rows: repeat(10, 60px);
+            gap: 2px;
+            background-color: var(--grid-line);
+            border: 3px solid #6b5c3e;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.5);
+            margin: 20px auto;
+            width: 100%;
+            max-width: 900px;
+        }
+        
+        .cell {
+            background-color: var(--grid-bg);
+            width: 60px;
+            height: 60px;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 10px;
+            color: #666;
+        }
+        
+        .cell-number {
+            position: absolute;
+            top: 1px;
+            left: 2px;
+            font-size: 9px;
+            color: #888;
+            font-weight: bold;
+        }
+        
+        /* Obstáculos */
+        .obstacle {
+            background-color: rgba(139, 69, 19, 0.4);
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 10px;
+            color: #333;
+            font-weight: bold;
+            border: 1px solid #8b4513;
+        }
+        .water { background-color: rgba(52, 152, 219, 0.5); border: 1px solid #2980b9; }
+        .tree { background-color: rgba(46, 204, 113, 0.5); border: 1px solid #27ae60; border-radius: 50%; }
+        
+        /* Tokens */
+        .token {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 16px;
+            font-weight: bold;
+            color: white;
+            cursor: grab;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.4);
+            z-index: 10;
+        }
+        .token:active { cursor: grabbing; }
+
+        .token.hero { background-color: var(--hero-color); border: 3px solid #fff; }
+        .token.enemy { background-color: var(--enemy-color); border: 3px solid #fff; }
+        .token.ally { background-color: #2ecc71; border: 3px solid #fff; }
+
+        .token-label {
+            position: absolute;
+            bottom: -15px;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            font-size: 9px;
+            padding: 1px 4px;
+            border-radius: 3px;
+            white-space: nowrap;
+        }
+        
+        /* Panel sections */
+        .panel-section {
+            background: #23232c;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            padding: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .panel-section h3 {
+            margin-top: 0;
+            font-size: 14px;
+            color: var(--accent-color);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 5px;
+        }
+        
+        .initiative-list, .roster-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .initiative-list li, .roster-item {
+            padding: 5px;
+            margin-bottom: 5px;
+            background: #3a3a48;
+            border-radius: 3px;
+            font-size: 12px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .roster-item {
+            cursor: grab;
+        }
+        
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 8px;
+            background: #4a4a5a;
+            color: white;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            cursor: pointer;
+            text-align: center;
+        }
+        .btn:hover { background: #5a5a6a; }
+        
+        .top-bar {
+            height: 40px;
+            background: #f8f9fa;
+            color: #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            border-bottom: 1px solid #ccc;
+            font-weight: bold;
+        }
+        
+        .battlemap-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            overflow: visible;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        
+        /* Console Log */
+        .console-header {
+            padding: 10px;
+            background: #2d2d30;
+            border-bottom: 1px solid #3e3e42;
+            font-size: 14px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .console-log {
+            flex-grow: 1;
+            padding: 10px;
+            overflow-y: auto;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 12px;
+            color: #d4d4d4;
+            max-height: 300px;
+        }
+
+        .log-entry { margin-bottom: 5px; }
+        .log-system { color: #569cd6; }
+        .log-action { color: #ce9178; }
+        .log-combat { color: #d16969; }
+
+        .console-input {
+            padding: 10px;
+            background: #2d2d30;
+            border-top: 1px solid #3e3e42;
+            display: flex;
+        }
+        .console-input input {
+            flex-grow: 1;
+            background: #1e1e1e;
+            border: 1px solid #3e3e42;
+            color: white;
+            padding: 5px;
+            border-radius: 3px;
+        }
+        
+        /* Espaço vazio no final da página */
+        .empty-space {
+            height: 100px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Grid Central - TOPO -->
+        <div class="main-content">
+            <div class="top-bar">
+                <span id="scenarioName">CENÁRIO: OÁSIS DA SOMBRA</span>
+                <span>SISTEMA PANDORHA - COMBATE</span>
+            </div>
+            <div class="battlemap-container">
+                <div class="grid" id="battleGrid">
+                    <!-- Células geradas via JS -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- Painéis Inferiores - LADO A LADO -->
+        <div class="bottom-panel">
+            <!-- Sidebar -->
+            <div class="sidebar">
+                <div class="panel-section">
+                    <h3>ORDEM DE INICIATIVA</h3>
+                    <ul class="initiative-list" id="initiativeList">
+                        <!-- Preenchido via JS -->
+                    </ul>
+                </div>
+
+                <div class="panel-section">
+                    <h3>PERSONAGENS</h3>
+                    <div class="roster-list" id="rosterList">
+                        <!-- Preenchido via JS -->
+                    </div>
+                </div>
+
+                <div class="panel-section">
+                    <h3>AÇÕES DO MESTRE</h3>
+                    <button class="btn" onclick="logAction('Modo de movimento ativado')">Mover Personagem</button>
+                    <button class="btn" onclick="nextTurn()">Encerrar Turno</button>
+                    <button class="btn" onclick="logAction('Adicionar monstro aberto')">Adicionar Monstro</button>
+                </div>
+            </div>
+            
+            <!-- Console Log -->
+            <div class="console-panel">
+                <div class="console-header">
+                    <span>Message log</span>
+                    <span>⚙️ 🗑️</span>
+                </div>
+                <div class="console-log" id="consoleLog">
+                    <div class="log-entry log-system">Initializing RPG Skill...</div>
+                    <div class="log-entry log-system">Battle Map carregado com sucesso.</div>
+                    <div class="log-entry log-system">Cenário: Oásis da Sombra - Cena 3</div>
+                    <div class="log-entry log-combat">⚠️ ALERTA: Bestas do Éter se aproximam!</div>
+                    <div class="log-entry log-system">=== TURNO 1 - RESUMO ===</div>
+                    <div class="log-entry log-action">Thalassa: [7,4]→[10,4] | Acertou Besta 2 (6 dano)</div>
+                    <div class="log-entry log-combat">🔥 Daemon: CRÍTICO! Quebrar Postura (20 dano) - BESTA 2 MORTA!</div>
+                    <div class="log-entry log-action">Lyra: [6,5]→[4,4] | Errou | HP: 8/12</div>
+                    <div class="log-entry log-action">Sylas: [8,5]→[9,6] | Errou</div>
+                    <div class="log-entry log-action">Krog: [5,6]→[4,7] | Errou 2 ataques</div>
+                    <div class="log-entry log-combat">Besta 1: Lyra 8/12 HP (4 dano)</div>
+                    <div class="log-entry log-system">=== TURNO 2 INICIADO ===</div>
+                    <div class="log-entry log-action">🔵 Thalassa - SUA VEZ (3 ações)</div>
+                </div>
+                <div class="console-input">
+                    <input type="text" placeholder="Type a message...">
+                </div>
+            </div>
+        </div>
+        
+        <!-- Espaço vazio de 100px -->
+        <div class="empty-space"></div>
+    </div>
+
+    <script>
+        // ESTADO DO MAPA - Turno 2 - Besta 2 MORTA!
+        const gameState = {
+            scenario: "Oásis da Sombra - Cena 3: Ataque das Bestas",
+            dimensions: { width: 15, height: 10 },
+            turn: 2,
+            active_entity: "thalassa",
+            initiative_order: ["thalassa", "daemon", "lyra", "sylas", "krog", "bestas", "besta_alfa"],
+            entities: [
+                // 5 HERÓIS - Partido "O Evangelho da Revelação"
+                { id: "daemon", name: "Daemon", type: "hero", hp: { current: 16, max: 16 }, position: { x: 11, y: 4 }, initials: "Da" },
+                { id: "lyra", name: "Lyra", type: "hero", hp: { current: 8, max: 12 }, position: { x: 4, y: 4 }, initials: "Ly" },
+                { id: "krog", name: "Krog", type: "hero", hp: { current: 18, max: 18 }, position: { x: 4, y: 7 }, initials: "Kr" },
+                { id: "sylas", name: "Sylas", type: "hero", hp: { current: 14, max: 14 }, position: { x: 9, y: 6 }, initials: "Sy" },
+                { id: "thalassa", name: "Thalassa", type: "hero", hp: { current: 15, max: 15 }, position: { x: 10, y: 4 }, initials: "Th" },
+                { id: "raptor", name: "Raptor (Thalassa)", type: "ally", hp: { current: 20, max: 20 }, position: { x: 9, y: 4 }, initials: "Ra" },
+                // 3 INIMIGOS RESTANTES (Besta 2 MORTA!)
+                { id: "besta_1", name: "Besta 1", type: "enemy", hp: { current: 14, max: 14 }, position: { x: 3, y: 4 }, initials: "B1" },
+                { id: "besta_3", name: "Besta 3", type: "enemy", hp: { current: 14, max: 14 }, position: { x: 4, y: 8 }, initials: "B3" },
+                { id: "besta_alfa", name: "Besta Alfa", type: "enemy", hp: { current: 28, max: 28 }, position: { x: 11, y: 5 }, initials: "BA" }
+            ],
+            obstacles: [
+                // Água do Oásis (Centro Norte)
+                { type: "water", label: "Água", x: 6, y: 1 }, { type: "water", label: "Água", x: 7, y: 1 }, { type: "water", label: "Água", x: 8, y: 1 },
+                { type: "water", label: "Água", x: 6, y: 2 }, { type: "water", label: "Água", x: 7, y: 2 }, { type: "water", label: "Água", x: 8, y: 2 },
+                // Palmeiras ao redor
+                { type: "tree", label: "Palmeira", x: 2, y: 1 }, { type: "tree", label: "Palmeira", x: 3, y: 1 },
+                { type: "tree", label: "Palmeira", x: 11, y: 1 }, { type: "tree", label: "Palmeira", x: 12, y: 1 },
+                { type: "tree", label: "Palmeira", x: 3, y: 8 }, { type: "tree", label: "Palmeira", x: 4, y: 8 },
+                { type: "tree", label: "Palmeira", x: 10, y: 8 }, { type: "tree", label: "Palmeira", x: 11, y: 8 },
+                // Ruínas Antigas
+                { type: "obstacle", label: "Ruína", x: 1, y: 5 }, { type: "obstacle", label: "Ruína", x: 1, y: 6 },
+                { type: "obstacle", label: "Ruína", x: 13, y: 5 }, { type: "obstacle", label: "Ruína", x: 13, y: 6 }
+            ]
+        };
+
+        let draggedTokenId = null;
+
+        function init() {
+            renderGrid();
+            renderObstacles();
+            renderTokens();
+            renderInitiative();
+            renderRoster();
+        }
+
+        function renderGrid() {
+            const grid = document.getElementById('battleGrid');
+            grid.innerHTML = '';
+            for (let y = 0; y < gameState.dimensions.height; y++) {
+                for (let x = 0; x < gameState.dimensions.width; x++) {
+                    const cell = document.createElement('div');
+                    cell.className = 'cell';
+                    cell.dataset.x = x;
+                    cell.dataset.y = y;
+                    
+                    // Adiciona número da célula (coordenadas)
+                    const cellNumber = document.createElement('span');
+                    cellNumber.className = 'cell-number';
+                    cellNumber.innerText = `${x},${y}`;
+                    cell.appendChild(cellNumber);
+                    
+                    // Eventos de Drop
+                    cell.addEventListener('dragover', e => e.preventDefault());
+                    cell.addEventListener('drop', handleDrop);
+                    
+                    grid.appendChild(cell);
+                }
+            }
+        }
+
+        function renderObstacles() {
+            gameState.obstacles.forEach(obs => {
+                const cell = getCell(obs.x, obs.y);
+                if (cell) {
+                    const el = document.createElement('div');
+                    el.className = `obstacle ${obs.type}`;
+                    el.innerText = obs.label ? obs.label.substring(0,3) : '';
+                    cell.appendChild(el);
+                }
+            });
+        }
+
+        function renderTokens() {
+            // Limpa tokens existentes nas células
+            document.querySelectorAll('.token').forEach(t => t.remove());
+
+            gameState.entities.forEach(entity => {
+                if(entity.position) {
+                    const cell = getCell(entity.position.x, entity.position.y);
+                    if (cell) {
+                        const token = createTokenElement(entity);
+                        cell.appendChild(token);
+                    }
+                }
+            });
+        }
+
+        function createTokenElement(entity) {
+            const token = document.createElement('div');
+            token.className = `token ${entity.type}`;
+            token.id = `token_${entity.id}`;
+            token.innerText = entity.initials;
+            token.draggable = true;
+            token.dataset.id = entity.id;
+
+            const label = document.createElement('div');
+            label.className = 'token-label';
+            label.innerText = entity.name;
+            token.appendChild(label);
+
+            // Eventos de Drag
+            token.addEventListener('dragstart', handleDragStart);
+            token.addEventListener('dragend', handleDragEnd);
+
+            return token;
+        }
+
+        function renderInitiative() {
+            const list = document.getElementById('initiativeList');
+            list.innerHTML = '';
+            gameState.initiative_order.forEach(id => {
+                const entity = gameState.entities.find(e => e.id === id) || {name: id};
+                const li = document.createElement('li');
+                li.innerText = entity.name;
+                if(id === gameState.active_entity) {
+                    li.style.borderLeft = "3px solid var(--accent-color)";
+                    li.style.fontWeight = "bold";
+                }
+                list.appendChild(li);
+            });
+        }
+
+        function renderRoster() {
+            const list = document.getElementById('rosterList');
+            list.innerHTML = '';
+            gameState.entities.forEach(entity => {
+                const div = document.createElement('div');
+                div.className = 'roster-item';
+                div.innerHTML = `<span>${entity.name}</span> <span style="font-size:10px">[${entity.hp.current}/${entity.hp.max}]</span>`;
+                list.appendChild(div);
+            });
+        }
+
+        function getCell(x, y) {
+            return document.querySelector(`.cell[data-x="${x}"][data-y="${y}"]`);
+        }
+
+        // --- Sistema de Drag & Drop ---
+        function handleDragStart(e) {
+            draggedTokenId = e.target.dataset.id;
+            e.target.style.opacity = '0.5';
+        }
+
+        function handleDragEnd(e) {
+            e.target.style.opacity = '1';
+            draggedTokenId = null;
+        }
+
+        function handleDrop(e) {
+            e.preventDefault();
+            if (!draggedTokenId) return;
+
+            const targetCell = e.currentTarget;
+            const newX = parseInt(targetCell.dataset.x);
+            const newY = parseInt(targetCell.dataset.y);
+
+            const entity = gameState.entities.find(e => e.id === draggedTokenId);
+            if (entity) {
+                const oldX = entity.position.x;
+                const oldY = entity.position.y;
+                
+                // Atualiza estado local
+                entity.position = { x: newX, y: newY };
+                
+                // Re-renderiza tokens e roster
+                renderTokens();
+                renderRoster();
+                
+                // Log da ação
+                const actionMsg = `${entity.name}: [${oldX},${oldY}] → [${newX},${newY}]`;
+                logAction(actionMsg);
+                
+                // Simulando envio WS:
+                const payload = { action: "move", entity_id: entity.id, new_pos: [newX, newY] };
+                console.log("WebSocket Payload:", payload);
+                logSystem(`Posição atualizada: ${JSON.stringify(payload)}`);
+            }
+        }
+
+        // --- Log e Controles ---
+        function logAction(msg) {
+            const logDiv = document.getElementById('consoleLog');
+            logDiv.innerHTML += `<div class="log-entry log-action">> ${msg}</div>`;
+            logDiv.scrollTop = logDiv.scrollHeight;
+        }
+
+        function logSystem(msg) {
+            const logDiv = document.getElementById('consoleLog');
+            logDiv.innerHTML += `<div class="log-entry log-system">${msg}</div>`;
+            logDiv.scrollTop = logDiv.scrollHeight;
+        }
+
+        function nextTurn() {
+            const currentIdx = gameState.initiative_order.indexOf(gameState.active_entity);
+            let nextIdx = currentIdx + 1;
+            if(nextIdx >= gameState.initiative_order.length) {
+                nextIdx = 0;
+                gameState.turn++;
+                logSystem(`=== TURNO ${gameState.turn} INICIADO ===`);
+            }
+            
+            gameState.active_entity = gameState.initiative_order[nextIdx];
+            renderInitiative();
+            renderRoster();
+            
+            const entity = gameState.entities.find(e => e.id === gameState.active_entity) || {name: gameState.active_entity};
+            const typeLabel = entity.type === 'enemy' ? '🔴' : (entity.type === 'ally' ? '🟢' : '🔵');
+            logCombat(`${typeLabel} Turno de ${entity.name}`);
+        }
+
+        function logCombat(msg) {
+            const logDiv = document.getElementById('consoleLog');
+            logDiv.innerHTML += `<div class="log-entry log-combat">[COMBAT] ${msg}</div>`;
+            logDiv.scrollTop = logDiv.scrollHeight;
+        }
+
+        // Inicializa a aplicação
+        window.onload = init;
+    </script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "slug": "pandorha-dice-engine",
+  "version": "2.5.0",
+  "local": true,
+  "description": "Motor de Dados e Rolagem - O Código do Destino",
+  "language": "python",
+  "entry_point": "pandorha_dice.py"
+}

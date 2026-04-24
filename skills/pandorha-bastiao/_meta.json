@@ -1,0 +1,25 @@
+{
+  "name": "pandorha-bastiao",
+  "version": "1.0.0",
+  "description": "Sistema de Bastião/Fortaleza para downtime no Pandorha RPG",
+  "author": "Pandorha Team",
+  "license": "MIT",
+  "type": "system",
+  "domain": "bastiao",
+  "triggers": [
+    "criar bastião",
+    "construir fortaleza",
+    "melhorar bastião",
+    "manter bastião",
+    "atacar bastião",
+    "base operacional"
+  ],
+  "tools": [
+    "criar_bastiao",
+    "melhorar_bastiao",
+    "manter_bastiao",
+    "atacar_bastiao"
+  ],
+  "databases": ["sqlite", "graphdb"],
+  "priority": "medium"
+}

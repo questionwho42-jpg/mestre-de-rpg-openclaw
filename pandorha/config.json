@@ -1,0 +1,89 @@
+{
+  "gateway_version": "2.5-PANDORHA",
+  "routing": {
+    "strategy": "Semantic Embedding Gatekeeper",
+    "models": {
+      "heavy": "gensee/Gensee/Qwen3.5-397B",
+      "light": "Gensee-397B",
+      "embeddings": "bge-small-en-v1.5"
+    },
+    "priority_queue": ["Mesa", "Sistema", "Background"],
+    "attitude_tags": true
+  },
+  "memory": {
+    "short_term": "Injected State Only (Gemma 4)",
+    "long_term": {
+      "summarization": "Active via Gemma 4",
+      "vector_retrieval": "ChromaDB (RAG)"
+    },
+    "context_limit_trigger": 0.85,
+    "rolling_logs": "500MB"
+  },
+  "mechanics": {
+    "time_sync": "Narrative Locked (Tool-Driven)",
+    "atomic_execution": "Logical Batching (SQL Transactions)",
+    "dice_engine": "Python Skill Pandorha Dice",
+    "self_healing": {
+      "retries": 3,
+      "mode": "Silent"
+    }
+  },
+  "inference_params": {
+    "default_temperature": 0.7,
+    "tool_call_temperature": 0.0,
+    "backoff": "Exponential with Jitter",
+    "persona_override": "Gothic Horror Author"
+  },
+  "interface": {
+    "mode": "Streaming Narratives",
+    "ui_elements": "Dynamic Inline Keyboards",
+    "admin_override": "Enabled (Slash Commands)",
+    "webhook_buffer": "Batch Processing per Turn"
+  },
+  "security": {
+    "secrets": "Environment Variables (.env)",
+    "health_check": "Restart on Threshold Failure",
+    "state_safety": "Event-Driven Snapshots"
+  },
+  "skills": {
+    "active": [
+      "pandorha-orchestrator",
+      "pandorha-tactical-combat",
+      "pandorha-chronicle-lore",
+      "pandorha-dice-engine",
+      "pandorha-heartbeat",
+      "pandorha-character-template",
+      "pandorha-mestre-jogo",
+      "pandorha-bestiario",
+      "pandorha-vanguarda",
+      "pandorha-tecelao",
+      "pandorha-emissario",
+      "pandorha-cacador",
+      "pandorha-grimorio",
+      "pandorha-ancestralidades",
+      "pandorha-antecedentes",
+      "pandorha-arsenal",
+      "pandorha-progressao",
+      "pandorha-combat-manager",
+      "pandorha-condicoes",
+      "pandorha-fama-infamia",
+      "pandorha-world-lore"
+    ]
+  },
+  "mcp": {
+    "sqlite": {
+      "path": "/mnt/data/openclaw/workspace/.openclaw/workspace/pandorha.db",
+      "mode": "WAL",
+      "atomic": true
+    },
+    "chromadb": {
+      "path": "/mnt/data/openclaw/workspace/.openclaw/workspace/chroma_pandorha",
+      "collection": "pandorha_system_rules"
+    },
+    "graphdb": {
+      "driver": "neo4j",
+      "uri": "bolt://localhost:7687",
+      "database": "pandorha_world"
+    }
+  }
+}

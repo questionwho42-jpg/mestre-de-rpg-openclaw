@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hexcrawl Map - OpenClaw</title>
+    <style>
+        :root {
+            --bg-color: #f4f4f4;
+            --panel-bg: #ffffff;
+            --border-color: #dcdcdc;
+            --text-color: #222222;
+            --accent-color: #555555;
+            --hex-w: 70px;
+            --hex-h: 60px;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            overflow: hidden;
+        }
+
+        .container {
+            display: flex;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* PAINEL ESQUERDO */
+        .sidebar {
+            width: 260px;
+            background-color: var(--panel-bg);
+            border-right: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            padding: 10px;
+            box-sizing: border-box;
+            overflow-y: auto;
+        }
+
+        .panel-section {
+            background: #ffffff;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            padding: 12px;
+            margin-bottom: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .panel-section h3 {
+            margin-top: 0;
+            font-size: 13px;
+            color: var(--accent-color);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        /* Recursos do Grupo */
+        .resources-grid {
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        .resource-item { font-size: 24px; }
+        .resource-label { font-size: 11px; font-weight: bold; display: block; }
+
+        .progress-bar-container {
+            margin-bottom: 8px;
+            font-size: 12px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        progress {
+            width: 130px;
+            height: 12px;
+            border-radius: 2px;
+            appearance: none;
+        }
+        progress::-webkit-progress-bar {
+            background-color: #eee;
+            border: 1px solid #ccc;
+        }
+        progress::-webkit-progress-value { background-color: #e74c3c; }
+        progress.moral::-webkit-progress-value { background-color: #2ecc71; }
+        progress.agua::-webkit-progress-value { background-color: #3498db; }
+
+        /* Legenda */
+        .legend-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            font-size: 11px;
+            font-weight: bold;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        .legend-color {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            margin-right: 8px;
+            border: 1px solid #333;
+        }
+
+        /* Botões */
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 8px;
+            background: #f8f9fa;
+            color: #333;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            cursor: pointer;
+            text-align: center;
+            font-weight: bold;
+            font-size: 13px;
+            transition: background 0.2s;
+        }
+        .btn:hover { background: #e9ecef; }
+
+        /* PAINEL CENTRAL */
+        .main-content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .top-bar {
+            height: 45px;
+            background: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            border-bottom: 1px solid #ccc;
+            font-weight: bold;
+            font-size: 15px;
+            z-index: 10;
+        }
+
+        .map-container {
+            flex-grow: 1;
+            overflow: auto;
+            position: relative;
+            background: #0d0d0d; /* Fundo preto para as bordas do hex */
+            cursor: grab;
+        }
+        .map-container:active { cursor: grabbing; }
+
+        .hex-grid {
+            position: absolute;
+            top: 50px; left: 50px;
+            transform-origin: 0 0;
+        }
+
+        /* Hexágonos (Flat-top) */
+        .hex {
+            position: absolute;
+            width: var(--hex-w);
+            height: var(--hex-h);
+            background-color: #888;
+            /* Forma Flat-top Hexagon */
+            clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: filter 0.2s, transform 0.2s;
+        }
+
+        /* Para criar a borda, usamos um pseudo-elemento levemente menor */
+        .hex::before {
+            content: '';
+            position: absolute;
+            top: 2px; left: 2px; right: 2px; bottom: 2px;
+            background-color: inherit;
+            clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+            z-index: -1;
+            filter: brightness(0.9);
+        }
+        .hex.fow::before { filter: brightness(0.5); }
+
+        .hex:hover {
+            filter: brightness(1.3);
+            z-index: 5;
+        }
+
+        .hex.fow {
+            background-color: #2a2a2a;
+            color: #555;
+        }
+
+        /* Classes de Biomas */
+        .biome-plains { background-color: #f1c40f; color: #444; }
+        .biome-forest { background-color: #2ecc71; color: #222; }
+        .biome-magic  { background-color: #9b59b6; color: #fff; }
+        .biome-tactical { background-color: #e74c3c; color: #fff; }
+        .biome-sea    { background-color: #3498db; color: #fff; }
+        .biome-mountain { background-color: #7f8c8d; color: #fff; }
+
+        /* Token do Grupo (Peão) */
+        #party-token {
+            position: absolute;
+            width: 30px;
+            height: 40px;
+            /* SVG Inline de um peão */
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23d35400" stroke="white" stroke-width="1"><path d="M12 2C10.34 2 9 3.34 9 5c0 1.25.76 2.33 1.83 2.79C9.17 9.17 8 11.45 8 14c0 2.21 1.79 4 4 4s4-1.79 4-4c0-2.55-1.17-4.83-2.83-6.21C14.24 7.33 15 6.25 15 5c0-1.66-1.34-3-3-3zm-5 18v2h10v-2H7z"/></svg>') no-repeat center bottom;
+            background-size: contain;
+            transform: translate(-50%, -50%); /* Centraliza na coordenada */
+            z-index: 10;
+            pointer-events: none;
+            filter: drop-shadow(0px 3px 3px rgba(0,0,0,0.7));
+            transition: left 0.5s ease, top 0.5s ease;
+        }
+
+        /* PAINEL DIREITO */
+        .log-panel {
+            width: 320px;
+            background-color: var(--panel-bg);
+            border-left: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .log-header {
+            padding: 15px;
+            background: #fdfdfd;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 14px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .console-log {
+            flex-grow: 1;
+            padding: 15px;
+            overflow-y: auto;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 13px;
+            color: #a3be8c;
+            background-color: #1e1e1e;
+        }
+
+        .log-entry { margin-bottom: 12px; line-height: 1.5; }
+        .log-entry.system { color: #81a1c1; }
+        .log-entry.action { color: #ebcb8b; }
+
+        .console-input {
+            padding: 10px;
+            background: #1e1e1e;
+            border-top: 1px solid #333;
+            display: flex;
+        }
+        .console-input input {
+            flex-grow: 1;
+            background: #2d2d2d;
+            border: 1px solid #444;
+            color: white;
+            padding: 8px;
+            border-radius: 3px;
+            font-family: inherit;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- PAINEL ESQUERDO: HUD -->
+        <div class="sidebar">
+            <div class="panel-section">
+                <h3>EXPLORAÇÃO PANDORHA</h3>
+                <div class="resources-grid">
+                    <div>
+                        <span class="resource-item">🎒</span>
+                        <span class="resource-label">Provisões</span>
+                    </div>
+                    <div>
+                        <span class="resource-item">💧</span>
+                        <span class="resource-label">Água</span>
+                    </div>
+                    <div>
+                        <span class="resource-item">🛡️</span>
+                        <span class="resource-label">Moral</span>
+                    </div>
+                </div>
+
+                <div class="progress-bar-container">
+                    <span>HP</span>
+                    <progress id="bar-hp" max="100" value="80"></progress>
+                </div>
+                <div class="progress-bar-container">
+                    <span>Moral</span>
+                    <progress id="bar-moral" class="moral" max="100" value="90"></progress>
+                </div>
+                <div class="progress-bar-container">
+                    <span>Água</span>
+                    <progress id="bar-agua" class="agua" max="100" value="60"></progress>
+                </div>
+            </div>
+
+            <div class="panel-section">
+                <h3>LEGENDA DOS BIOMAS</h3>
+                <ul class="legend-list">
+                    <li class="legend-item"><div class="legend-color biome-plains"></div> Vanguarda - Planícies</li>
+                    <li class="legend-item"><div class="legend-color biome-mountain"></div> Vanguarda - Montanhas</li>
+                    <li class="legend-item"><div class="legend-color biome-forest"></div> Weavers - Magic Forest</li>
+                    <li class="legend-item"><div class="legend-color biome-magic"></div> Ruínas - Magical Tower</li>
+                    <li class="legend-item"><div class="legend-color biome-tactical"></div> Tactical Motor</li>
+                    <li class="legend-item"><div class="legend-color biome-sea"></div> Ether Sea</li>
+                </ul>
+            </div>
+
+            <div class="panel-section" style="flex-grow: 1;">
+                <h3>AÇÕES DE EXPLORAÇÃO</h3>
+                <button class="btn" onclick="emitAction('Mover Grupo')">Mover Grupo</button>
+                <button class="btn" onclick="emitAction('Acampar')">Acampar</button>
+                <button class="btn" onclick="emitAction('Observar')">Observar</button>
+            </div>
+        </div>
+
+        <!-- PAINEL CENTRAL: MAPA -->
+        <div class="main-content">
+            <div class="top-bar">
+                <span>OPENCLAW HEXCRAWL | PANDORHA</span>
+                <span>OPENCLAW ASSISTANT | FERANTAS</span>
+            </div>
+            
+            <div class="map-container" id="mapContainer">
+                <div class="hex-grid" id="hexGrid">
+                    <!-- Gerado via JavaScript -->
+                    <div id="party-token"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAINEL DIREITO: LOG -->
+        <div class="log-panel">
+            <div class="log-header">LOG DE EXPLORAÇÃO</div>
+            <div class="console-log" id="consoleLog">
+                <div class="log-entry system">Bem-vindo, Mestre. Módulo Hexcrawl ativo.</div>
+                <div class="log-entry">Aguardando payload inicial do servidor...</div>
+            </div>
+            <div class="console-input">
+                <input type="text" placeholder="Type a message..." onkeypress="if(event.key==='Enter') { emitAction(this.value); this.value=''; }">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ESTADO INICIAL FAKE (Simulando o payload JSON)
+        const initialState = {
+            resources: { hp: 80, moral: 90, water: 60 },
+            party_hex: { q: 4, r: 4 },
+            hexes: [
+                // Mapa de exemplo 10x8
+            ]
+        };
+
+        // Geração procedimental para o mock
+        const biomes = ['plains', 'plains', 'mountain', 'forest', 'forest', 'magic', 'tactical', 'sea'];
+        for(let q = 0; q < 12; q++) {
+            for(let r = 0; r < 10; r++) {
+                // Alguma lógica visual para distribuir biomas
+                let biome = 'sea';
+                if(q < 4) biome = (Math.random() > 0.3) ? 'plains' : 'mountain';
+                else if (q < 6) biome = 'forest';
+                else if (q === 6 && r === 4) biome = 'magic';
+                else if (q >= 7 && q < 10 && r > 4) biome = 'tactical';
+                else if (q >= 10) biome = 'sea';
+                
+                // Fog of War radial baseado na posição do grupo (q:4, r:4)
+                const dist = Math.abs(q - 4) + Math.abs(r - 4);
+                const discovered = dist <= 3;
+
+                initialState.hexes.push({ q, r, biome, discovered });
+            }
+        }
+
+        // --- MOTOR DE RENDERIZAÇÃO ---
+        const HEX_W = 70; // Largura do flat-top
+        const HEX_H = 60; // Altura do flat-top
+
+        function renderizarMundo(jsonState) {
+            // 1. Atualizar HUD
+            document.getElementById('bar-hp').value = jsonState.resources.hp;
+            document.getElementById('bar-moral').value = jsonState.resources.moral;
+            document.getElementById('bar-agua').value = jsonState.resources.water;
+
+            // 2. Renderizar Mapa
+            const grid = document.getElementById('hexGrid');
+            // Remove antigos hexágonos
+            grid.querySelectorAll('.hex').forEach(el => el.remove());
+
+            jsonState.hexes.forEach(hexData => {
+                const hexEl = document.createElement('div');
+                hexEl.className = `hex ${hexData.discovered ? 'biome-' + hexData.biome : 'fow'}`;
+                
+                // Cálculo de Coordenadas Flat-Top
+                // Distância horizontal entre centros: 3/4 da largura
+                const x = hexData.q * (HEX_W * 0.75);
+                // Distância vertical: altura inteira. Odd columns descem meia altura.
+                const offset = (hexData.q % 2 !== 0) ? (HEX_H / 2) : 0;
+                const y = hexData.r * HEX_H + offset;
+
+                hexEl.style.left = `${x}px`;
+                hexEl.style.top = `${y}px`;
+
+                // Coordenada no texto
+                const qStr = hexData.q.toString().padStart(2, '0');
+                const rStr = hexData.r.toString().padStart(2, '0');
+                hexEl.innerText = `${qStr},${rStr}`;
+
+                // Evento de clique
+                hexEl.onclick = () => {
+                    emitInteraction("request_move", { q: hexData.q, r: hexData.r });
+                };
+
+                grid.appendChild(hexEl);
+            });
+
+            // 3. Atualizar Token do Grupo
+            atualizarTokenPos(jsonState.party_hex);
+            
+            adicionarLog(`Mundo atualizado. ${jsonState.hexes.length} hexágonos carregados.`, 'system');
+        }
+
+        function atualizarTokenPos(hexCoord) {
+            const token = document.getElementById('party-token');
+            const x = hexCoord.q * (HEX_W * 0.75) + (HEX_W / 2);
+            const offset = (hexCoord.q % 2 !== 0) ? (HEX_H / 2) : 0;
+            const y = hexCoord.r * HEX_H + offset + (HEX_H / 2);
+
+            token.style.left = `${x}px`;
+            token.style.top = `${y}px`;
+        }
+
+        // --- SISTEMA DE LOGS E EVENTOS (Mock WebSocket) ---
+        function adicionarLog(mensagem, tipo = '') {
+            const logPanel = document.getElementById('consoleLog');
+            const entry = document.createElement('div');
+            entry.className = `log-entry ${tipo}`;
+            entry.innerText = `> ${mensagem}`;
+            logPanel.appendChild(entry);
+            logPanel.scrollTop = logPanel.scrollHeight;
+        }
+
+        function emitAction(actionName) {
+            adicionarLog(`Ação executada: ${actionName}`, 'action');
+            const payload = { action: "ui_button", type: actionName };
+            console.log("WebSocket TX:", payload);
+        }
+
+        function emitInteraction(actionType, targetHex) {
+            adicionarLog(`Mestre requisitou movimento para o Hex ${targetHex.q},${targetHex.r}`);
+            
+            // Simula payload de saída do SDD
+            const payload = {
+                action: actionType,
+                entity: "party",
+                target_hex: targetHex
+            };
+            console.log("WebSocket TX:", payload);
+
+            // Mock: Simula o servidor respondendo e movendo o peão após 1s
+            setTimeout(() => {
+                adicionarLog(`Movimento para ${targetHex.q},${targetHex.r} aprovado pelo Tático.`, 'system');
+                atualizarTokenPos(targetHex);
+            }, 800);
+        }
+
+        // --- PAN & ZOOM BÁSICO (Vanilla) ---
+        const container = document.getElementById('mapContainer');
+        const grid = document.getElementById('hexGrid');
+        let isDragging = false;
+        let startX, startY;
+        let scrollLeft, scrollTop;
+
+        container.addEventListener('mousedown', (e) => {
+            if(e.target.classList.contains('hex')) return; // Não faz pan se clicar num hexágono
+            isDragging = true;
+            startX = e.pageX - container.offsetLeft;
+            startY = e.pageY - container.offsetTop;
+            scrollLeft = container.scrollLeft;
+            scrollTop = container.scrollTop;
+        });
+
+        container.addEventListener('mouseleave', () => isDragging = false);
+        container.addEventListener('mouseup', () => isDragging = false);
+        container.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+            e.preventDefault();
+            const x = e.pageX - container.offsetLeft;
+            const y = e.pageY - container.offsetTop;
+            container.scrollLeft = scrollLeft - (x - startX);
+            container.scrollTop = scrollTop - (y - startY);
+        });
+
+        // Inicializar aplicação
+        window.onload = () => {
+            renderizarMundo(initialState);
+        };
+    </script>
+</body>
+</html>

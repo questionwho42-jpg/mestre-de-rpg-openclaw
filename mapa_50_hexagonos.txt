@@ -1,0 +1,153 @@
+================================================================================
+                    🗺️ ALMAR - O EVANGELHO DA REVELAÇÃO 🗺️
+                    Mapa dos 50 Hexágonos - Pandorha RPG
+================================================================================
+
+                              NORTE ↑
+                                  
+    ┌────┬────┬────┬────┬────┬────┬────┬────┬────┬────┐
+    │ 01 │ 02 │ 03 │ 04 │ 05 │ 06 │ 07 │ 08 │ 09 │ 10 │
+    │TEMP│TEMP│TEMP│TEMP│TEMP│TEMP│TEMP│TEMP│TEMP│TEMP│
+    │ 🏛️  │ 🏛️  │ 🏛️  │ 🏛️  │ 🏛️  │ 🏛️  │ 🏛️  │ 🏛️  │ 🏛️  │ 🏛️  │
+    ├────┼────┼────┼────┼────┼────┼────┼────┼────┼────┤
+    │ 11 │ 12 │ 13 │ 14 │ 15 │ 16 │ 17 │ 18 │ 19 │ 20 │
+    │FORT│FORT│FORT│FORT│FORT│FORT│FORT│FORT│FORT│FORT│
+    │ 🏰  │ 🏰  │ 🏰  │ 🏰  │ 🏰  │ 🏰  │ 🏰  │ 🏰  │ 🏰  │ 🏰  │
+    ├────┼────┼────┼────┼────┼────┼────┼────┼────┼────┤
+    │ 21 │ 22 │ 23 │ 24 │ 25 │ 26 │ 27 │ 28 │ 29 │ 30 │
+    │CAMp│CAMp│CAMp│CAMp│OÁSI│RIOS│RIOS│RIOS│RIOS│RIOS│
+    │ ⚔️  │ ⚔️  │ ⚔️  │ ⚔️  │ 🏜️  │ 🌊  │ 🌊  │ 🌊  │ 🌊  │ 🌊  │
+    ├────┼────┼────┼────┼────┼────┼────┼────┼────┼────┤
+    │ 31 │ 32 │ 33 │ 34 │ 35 │ 36 │ 37 │ 38 │ 39 │ 40 │
+    │CID │CID │CID │CID │CID │CID │CID │CID │CID │CID │
+    │ 🌊  │ 🌊  │ 🌊  │ 🌊  │ 🌊  │ 🌊  │ 🌊  │ 🌊  │ 🌊  │ 🌊  │
+    ├────┼────┼────┼────┼────┼────┼────┼────┼────┼────┤
+    │ 41 │ 42 │ 43 │ 44 │ 45 │ 46 │ 47 │ 48 │ 49 │ 50 │
+    │NECR│NECR│NECR│NECR│NECR│NECR│NECR│NECR│NECR│NECR│
+    │ 💀  │ 💀  │ 💀  │ 💀  │ 💀  │ 💀  │ 💀  │ 💀  │ 💀  │ 💀  │
+    └────┴────┴────┴────┴────┴────┴────┴────┴────┴────┘
+                                  
+                              SUL ↓
+
+================================================================================
+                              LEGENDA DO MAPA
+================================================================================
+
+  🏛️ TEMP  = Templo Éter (Ruína 1/5)     ⚔️  CAMp = Campo de Batalha
+  🏰 FORT  = Fortaleza Antiga (Ruína 2/5) 🌊  RIOS = Rios do Céu
+  🏜️ OÁSI  = Oásis da Sombra (Ponto Inicial)
+  🌊 CID   = Cidade Submersa (Ruína 3/5)
+  💀 NECR  = Necrópole (Ruína 5/5)
+
+================================================================================
+                            PONTOS DE INTERESSE
+================================================================================
+
+  📍 HEX 25 - OÁSIS DA SOMBRA (Ponto de Partida)
+     ├── Fonte da Profecia (visão de Daemon)
+     ├── Tenda de Kaelen (Guardião Vidente)
+     └── Mercado Nômade
+
+  📍 HEX 05 - TEMPLO DO ÉTER (Norte)
+     ├── Ruína Principal
+     ├── Observatório Abandonado
+     └── Culto do Véu Rasgado
+
+  📍 HEX 15 - FORTALEZA (Nordeste)
+     ├── Arsenal Abandonado
+     └── Muralhas de Defesa
+
+  📍 HEX 35 - CIDADE SUBMERSA (Sul)
+     ├── Portões da Antiguidade
+     └── Palácio do Governante
+
+  📍 HEX 45 - NECRÓPOLE (Sudoeste)
+     ├── Mausoléus Ancestrais
+     └── Passagem Montanhosa
+
+================================================================================
+                               ROTAS PRINCIPAIS
+================================================================================
+
+  OÁSIS (25) → TEMPLO (05)   : ←←←←←←←←←←←←←←←←←←←← (4 dias, 60% perigo)
+  OÁSIS (25) → FORTALEZA (15): ←←←←←←←←←← (2 dias, 40% perigo)
+  OÁSIS (25) → NECRÓPOLE (45): ↙↙↙↙↙↙↙↙↙↙↙↙↙↙↙↙↙↙↙↙ (4 dias, 70% perigo)
+  OÁSIS (25) → CIDADE (35)   : ↓↓↓↓↓↓↓↓↓↓ (2 dias, 50% perigo)
+
+================================================================================
+                            CONTROLE DE FACÇÕES
+================================================================================
+
+  Conselho  : ███░░░░░░░  3 hex (6%)
+  Tribos    : ██████████░░ 11 hex (22%)
+  Irmandade : █████████░░░  9 hex (18%)
+  Neutro    : ██████████████████████████ 29 hex (58%)
+
+================================================================================
+                              GRUPO DE AVENTUREIROS
+================================================================================
+
+  🛡️ Daemon Morstem        - Vanguarda (Humano)   - Tanque/Controle
+  ✨ Lyra Mãos de Prata    - Tecelã (Elfa)        - Dano Mágico/Suporte
+  ⚔️ Krog Quebra-Ossos     - Vanguarda (Anão)     - Tanque/Dano
+  👁️ Sylas Olho da Tormenta - Emissário (Umbral)   - Controle/Suporte
+  🏹 Thalassa Maré de Sangue - Caçador (Feras)      - Dano à Distância
+
+  Lema: "Ninguém move nossas peças."
+
+================================================================================
+                              DADOS DA CAMPANHA
+================================================================================
+
+  Sistema: Pandorha RPG
+  Tier: I (Nível 1-5)
+  Cenário: Almar - Reino da Carne e do Trovão
+  Hexágonos: 50
+  Facções: Conselho, Tribos das Feras, Irmandade Forjada
+  Vilões: Nyra (Vidente), Varrick (Conselheiro Traiçoeiro)
+  Mistério: A Verdadeira Natureza da Realidade
+  Segredo: Ciclos de Colheita Anteriores
+
+================================================================================
+                              CLIMA E ESTAÇÕES
+================================================================================
+
+  Estação Seca (6 meses):
+    - Perigo: Desidratação (check de água a cada 2 hexágonos)
+    - Vantagem: Movimentação fácil
+    - Encontros: Bestas vêm aos rios (concentração)
+
+  Estação Chuvosa (6 meses):
+    - Perigo: Chuva Podridão (dano por ácido)
+    - Vantagem: Recursos abundantes
+    - Encontros: Bestas mais agressivas
+
+================================================================================
+                              RECURSOS POR ZONA
+================================================================================
+
+  Templo (01-10)    : Éter, Vidro
+  Fortaleza (11-20) : Vidro, Comida
+  Campo (21-25)     : Comida, Água
+  Rios (26-30)      : Água, Comida
+  Cidade (31-40)    : Água, Éter
+  Necrópole (41-50) : Éter, Vidro
+  Oásis (25)        : Água, Comida
+
+================================================================================
+                              ENCONTROS POR ZONA
+================================================================================
+
+  Templo (01-10)    : 40% Culto, 30% Bestas, 20% Espíritos, 10% Item
+  Fortaleza (11-20) : 40% Bestas, 30% Construtos, 20% Mercenários, 10% Tesouro
+  Campo (21-25)     : 30% Espíritos, 30% Bestas, 20% Mercenários, 20% Social
+  Rios (26-30)      : 30% Aquáticos, 30% Tribos, 20% Social, 20% Itens
+  Cidade (31-40)    : 40% Bestas, 30% Espíritos, 20% Culto, 10% Enigma
+  Necrópole (41-50) : 40% Espíritos, 30% Bestas, 20% Construtos, 10% Segredo
+  Oásis (25)        : 30% Bestas, 20% Caravana, 10% NPC
+
+================================================================================
+                    Documento criado: 2026-04-19 22:38 UTC
+                    Autor: Michael Silveira
+                    Sistema: Pandorha RPG v2.5
+================================================================================

@@ -1,0 +1,46 @@
+{
+  "sessao": "Sessão 1",
+  "titulo": "O Chamado",
+  "data": "2026-04-20",
+  "local": "Oásis da Sombra",
+  "personagens": [
+    "Daemon Morstem",
+    "Lyra Mãos de Prata",
+    "Krog Quebra-Ossos",
+    "Sylas Olho da Tormenta",
+    "Thalassa Maré de Sangue"
+  ],
+  "eventos": [
+    {
+      "tipo": "inicio",
+      "descricao": "Sessão iniciada",
+      "tempo": "00:00"
+    },
+    {
+      "tipo": "cena",
+      "descricao": "Chegada ao Oásis da Sombra",
+      "tempo": "00:05"
+    },
+    {
+      "tipo": "npc",
+      "descricao": "Encontro com Kaelen, o Guardião",
+      "tempo": "00:10"
+    },
+    {
+      "tipo": "visao",
+      "descricao": "Daemon tem visão da Quarta Parede",
+      "tempo": "00:15"
+    },
+    {
+      "tipo": "combate",
+      "descricao": "Ataque de Bestas do Éter",
+      "tempo": "00:25"
+    }
+  ],
+  "recompensas": [
+    "Reconhecimento das Tribos",
+    "Amuleto de Kaelen",
+    "Pista sobre o Templo Éter"
+  ],
+  "timestamp": "2026-04-20T00:17:48.923711"
+}
